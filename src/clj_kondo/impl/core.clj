@@ -511,6 +511,9 @@
                           (str/ends-with? canonical ".class"))
                     (java/reg-class-def! ctx {:filename canonical})
                     (schedule ctx {:filename fn
+                                   ;; Each file is its own group, so files passed one by one
+                                   ;; (as clojure-lsp does) are analyzed in parallel too.
+                                   :group-id fn
                                    :uri (->uri nil nil fn)
                                    :source (slurp file)
                                    :lang (lang-from-file path default-language)}
